@@ -21,7 +21,7 @@
   <link rel="icon" type="image/svg+xml" href="img/brand/logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=31279525">
+  <link rel="stylesheet" href="style.css?v=47acedcd">
 </head>
 <body>
   <div class="app" id="app">
@@ -53,7 +53,7 @@
       </button>
       <button class="route" id="go-models" disabled>
         <span class="route-title">我想深入了解某一台車</span>
-        <span class="route-desc">士倫觀點、版本怎麼選、每個配備怎麼用，都在這台車的頁面</span>
+        <span class="route-desc">士倫觀點、版本怎麼選、配備與規格，都在這台車的頁面</span>
         <span class="route-arrow" aria-hidden="true">→</span>
       </button>
       </div>
@@ -104,23 +104,16 @@
       <section class="next" aria-labelledby="res-next-title">
         <h2 id="res-next-title">看完了，下一步？</h2>
         <div class="next-step main">
-          <p class="next-h">🚗 <span id="cta-lead">想親自看看？</span></p>
+          <p class="next-h"><span id="cta-lead">想親自看看？</span></p>
           <p class="next-t">把結果傳給我，幫你確認版本、配備。不管是先看看實車，還是想實際開開看，我都可以幫你安排。</p>
           <div class="extra-q" id="extra-q"></div>
           <button class="primary line" id="send-line">把結果傳到 LINE，預約賞車試乘</button>
           <p class="cta-store" id="cta-store"></p>
         </div>
-        <div class="next-step" id="compare-these-box" hidden>
-          <p class="next-h">🤔 這兩台差在哪？</p>
-          <button class="next-link" id="compare-these">放在一起詳細比較 →</button>
-        </div>
-        <div class="next-step">
-          <p class="next-h">🔍 想深入了解其中一台</p>
-          <div class="next-links" id="res-models"></div>
-        </div>
-        <div class="next-step">
-          <p class="next-h">↺ 想換個條件</p>
-          <button class="next-link" id="restart">重新選一次 →</button>
+        <div class="next-more">
+          <span id="compare-these-box" hidden><button class="next-link" id="compare-these">這兩台放在一起比較 →</button></span>
+          <div id="res-models" hidden></div>
+          <button class="next-link" id="restart">換個條件重新選 →</button>
         </div>
       </section>
       <p class="fineprint" id="disclaimer"></p>
@@ -156,18 +149,11 @@
       <section class="next" aria-labelledby="cmp-next-title">
         <h2 id="cmp-next-title">看完了，下一步？</h2>
         <div class="next-step main">
-          <p class="next-h">🚗 <span id="cmp-cta-lead">兩台都想試試看？</span></p>
+          <p class="next-h"><span id="cmp-cta-lead">兩台都想試試看？</span></p>
           <p class="next-t">把比較結果傳給我，幫你安排同一天賞車試乘。不管是先看看實車，還是想實際開開看，比過一次就知道哪台適合你。</p>
           <button class="primary line" id="cmp-line">把比較結果傳到 LINE，預約賞車試乘</button>
         </div>
-        <div class="next-step">
-          <p class="next-h">🔍 想深入了解其中一台</p>
-          <div class="next-links" id="cmp-models"></div>
-        </div>
-        <div class="next-step">
-          <p class="next-h">❓ 還是不確定</p>
-          <button class="next-link" id="cmp-quiz">用 8 個問題確認 →</button>
-        </div>
+        <div class="next-more" id="cmp-models"></div>
       </section>
       <p class="fineprint" id="cmp-foot"></p>
     </section>
@@ -192,25 +178,18 @@
       <nav class="mp-tabs" id="mp-tabs" aria-label="車款頁分頁">
         <button type="button" data-tab="ov" class="on">總覽</button>
         <button type="button" data-tab="view">士倫觀點</button>
-        <button type="button" data-tab="eq">完整配備</button>
+        <button type="button" data-tab="eq">配備與規格</button>
       </nav>
       <div id="model-body"></div>
       <div id="model-eq" class="eq" hidden></div>
       <section class="next" aria-labelledby="next-title">
         <h2 id="next-title">看完了，下一步？</h2>
         <div class="next-step main">
-          <p class="next-h">🚗 <span id="model-cta-lead">想親自坐坐看？</span></p>
+          <p class="next-h"><span id="model-cta-lead">想親自坐坐看？</span></p>
           <p class="next-t">傳 LINE 給我，幫你安排賞車、試乘，也可以問我任何關於這台車的問題。</p>
           <button class="primary line" id="model-line">傳 LINE 預約賞車試乘</button>
         </div>
-        <div class="next-step" id="model-rivals-box">
-          <p class="next-h">🤔 還在跟其他車比較</p>
-          <div id="model-rivals"></div>
-        </div>
-        <div class="next-step">
-          <p class="next-h">❓ 不確定這台適不適合你</p>
-          <button class="next-link" id="model-quiz">用 8 個問題確認 →</button>
-        </div>
+        <div class="next-more" id="model-rivals"></div>
       </section>
       <p class="fineprint" id="model-foot"></p>
     </section>
@@ -233,8 +212,8 @@
   <script src="config.js?v=6359029d"></script>
   <script src="engine.js?v=41ea3beb"></script>
   <script src="app.js?v=a4485f3d"></script>
-  <script src="compare.js?v=9541cf20"></script>
+  <script src="compare.js?v=e41614b9"></script>
   <script src="equip.js?v=b9e15496"></script>
-  <script src="model.js?v=e1dc414d"></script>
+  <script src="model.js?v=1b5c3689"></script>
 </body>
 </html>
