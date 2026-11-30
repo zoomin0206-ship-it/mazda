@@ -21,7 +21,7 @@
   <link rel="icon" type="image/svg+xml" href="img/brand/logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=a9003942">
+  <link rel="stylesheet" href="style.css?v=b69882ff">
 </head>
 <body>
   <div class="app" id="app">
@@ -30,14 +30,10 @@
     <section class="screen" id="home">
       <header class="hero">
         <p class="eyebrow" id="advisor-line"></p>
-        <h1><span class="h1-brand">士倫車</span><span class="h1-sep">｜</span>Mazda 選車指南</h1>
-        <p class="tagline">1 分鐘，找出最適合你的 Mazda</p>
-        <p class="lead">不懂規格也沒關係，回答幾個生活小問題就好。</p>
-        <ul class="gets">
-          <li>最適合你的車款和建議版本</li>
-          <li>為什麼適合你：停車、空間、預算一次看懂</li>
-          <li>每年稅金＋油錢估算，沒推薦的車也告訴你原因</li>
-        </ul>
+        <h1><span class="h1-brand">士倫車｜Mazda 選車指南</span><span class="hl">選得踏實，</span><span class="hl">買得安心</span></h1>
+        <!-- 2026-11-30 首頁改版（士倫定）：痛點一句輕輕帶過，其他講解藥；不提錢、不渲染到不敢決定 -->
+        <p class="lead">買車之後才覺得跟想像的不一樣，大多是因為買之前沒人幫你把話說清楚。</p>
+        <p class="lead">這裡用生活上的問題幫你挑車、把版本差在哪攤開來看，再加上<span class="nw">士倫</span>賣車這些年的觀點。看懂了，自然知道哪一台適合你。</p>
       </header>
       <div class="home-routes">
       <p class="question-label">你現在在哪個階段？</p>
@@ -63,9 +59,29 @@
           <div><p class="about-name" id="about-name"></p><p class="about-role" id="about-role"></p></div>
         </div>
         <h2 class="about-title" id="about-title"></h2>
-        <p class="about-text" id="about-text"></p>
+        <div class="about-text" id="about-text"></div>
+        <button class="primary line about-line" id="about-line" type="button">有問題，直接 LINE 問我</button>
       </section>
       <p class="fineprint">所有車款資料來自台灣馬自達官方型錄與車主手冊，車款改款時會同步更新。<br>本網站由 Mazda 銷售專員個人製作，非台灣馬自達官方網站。</p>
+    </section>
+
+    <!-- 幫我選：封面（2026-11-30 加，原本首頁的三行好處搬來這裡） -->
+    <section class="screen" id="quiz-intro" hidden>
+      <div class="topbar">
+        <button class="back" id="intro-back" aria-label="回首頁">←</button>
+        <span class="topbar-title">幫我選車</span>
+      </div>
+      <h2 class="q-title">1 分鐘，找出最適合你的 Mazda</h2>
+      <p class="q-sub" id="intro-sub">不懂規格也沒關係，回答 8 個生活小問題就好</p>
+      <div class="intro-box">
+        <p class="intro-h">回答完，你會看到</p>
+        <ul class="gets">
+          <li>最適合你的車款和建議版本</li>
+          <li>為什麼適合你：停車、空間、預算一次看懂</li>
+          <li>每年稅金＋油錢估算，沒推薦的車也告訴你原因</li>
+        </ul>
+        <button class="primary" id="intro-start" type="button">開始回答</button>
+      </div>
     </section>
 
     <!-- 問答 -->
@@ -125,8 +141,12 @@
         <button class="back" id="pick-back" aria-label="回首頁">←</button>
         <span class="topbar-title">我要比較</span>
       </div>
-      <h2 class="q-title">選擇要比較的車</h2>
-      <p class="q-sub">可以比較不同車款，也可以比較同一款車的不同版本</p>
+      <h2 class="q-title">拿不定主意，就把它們擺在一起看</h2>
+      <ul class="page-points">
+        <li>差多少錢、多了什麼、少了什麼，一個畫面看完</li>
+        <li>可以比不同車款，也可以比同一台車的不同版本</li>
+        <li>多出來的錢買到什麼，一眼就知道</li>
+      </ul>
       <div id="slots" class="slots"></div>
       <div class="bottom tray-wrap">
         <p class="tray-title">候選名單</p>
@@ -165,6 +185,11 @@
         <span class="topbar-title">車款介紹</span>
       </div>
       <h2 class="q-title">你想了解哪一台車？</h2>
+      <ul class="page-points" id="models-points">
+        <li>士倫觀點：這台車適合誰、不適合誰</li>
+        <li>版本怎麼挑、用車的一天</li>
+        <li>完整配備與規格表</li>
+      </ul>
       <div class="model-grid" id="model-list"></div>
       <button class="next-link" id="models-quiz" style="margin-top:18px">還不確定要看哪台？用 8 個問題幫你挑 →</button>
     </section>
@@ -209,11 +234,11 @@
   <div class="toast" id="toast" hidden></div>
 
   <script src="vendor/qrcode.js?v=6e6189e2"></script>
-  <script src="config.js?v=6359029d"></script>
+  <script src="config.js?v=6fd63055"></script>
   <script src="engine.js?v=41ea3beb"></script>
-  <script src="app.js?v=96c69b6e"></script>
+  <script src="app.js?v=e5519af0"></script>
   <script src="compare.js?v=e41614b9"></script>
   <script src="equip.js?v=b9e15496"></script>
-  <script src="model.js?v=e4845316"></script>
+  <script src="model.js?v=363ba83e"></script>
 </body>
 </html>
