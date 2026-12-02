@@ -21,7 +21,7 @@
   <link rel="icon" type="image/svg+xml" href="img/brand/logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=71fd188d">
+  <link rel="stylesheet" href="style.css?v=f71a7943">
 </head>
 <body>
   <div class="app" id="app">
@@ -29,11 +29,15 @@
     <!-- 首頁 -->
     <section class="screen" id="home">
       <header class="hero">
-        <p class="eyebrow" id="advisor-line"></p>
+        <!-- 2026-12-02 Zack 建議：首頁最上方放照片＋簡短自介（誰、做什麼、幫你解決什麼） -->
+        <div class="hero-me">
+          <div class="avatar hero-avatar" aria-hidden="true"></div>
+          <div><p class="hero-me-name" id="hero-name"></p><p class="hero-me-role" id="advisor-line"></p></div>
+        </div>
         <h1><span class="h1-brand">士倫車｜Mazda 選車指南</span><span class="hl">選得踏實，</span><span class="hl">買得安心</span></h1>
         <!-- 2026-11-30 首頁改版（士倫定）：痛點一句輕輕帶過，其他講解藥；不提錢、不渲染到不敢決定 -->
-        <p class="lead">買車之後才覺得跟想像的不一樣，大多是因為買之前沒人幫你把話說清楚。</p>
-        <p class="lead">這裡用生活上的問題幫你挑車、把版本差在哪攤開來看，再加上<span class="nw">士倫</span>賣車這些年的觀點。看懂了，自然知道哪一台適合你。</p>
+        <!-- 12-02 士倫＋Zack：上方要精簡，兩段縮成一段（版本差在哪、士倫觀點在下面三個入口已經講） -->
+        <p class="lead">買車後覺得跟想像的不一樣，多半是買前沒人把話說清楚。我用生活上的問題，幫你找出適合的那一台。</p>
       </header>
       <div class="home-routes">
       <p class="question-label">你現在在哪個階段？</p>
@@ -54,10 +58,7 @@
       </button>
       </div>
       <section class="about" aria-labelledby="about-title">
-        <div class="about-head">
-          <div class="avatar" id="about-avatar" aria-hidden="true"></div>
-          <div><p class="about-name" id="about-name"></p><p class="about-role" id="about-role"></p></div>
-        </div>
+        <!-- 12-02：大頭照、名字搬到首頁最上方，這裡只留「為什麼做這個網站」和 LINE，不重複 -->
         <h2 class="about-title" id="about-title"></h2>
         <div class="about-text" id="about-text"></div>
         <button class="primary line about-line" id="about-line" type="button">有問題，直接 LINE 問我</button>
@@ -236,7 +237,7 @@
   <script src="vendor/qrcode.js?v=6e6189e2"></script>
   <script src="config.js?v=0c734fd1"></script>
   <script src="engine.js?v=41ea3beb"></script>
-  <script src="app.js?v=662fe1cd"></script>
+  <script src="app.js?v=3a5735b2"></script>
   <script src="compare.js?v=e41614b9"></script>
   <script src="equip.js?v=b9e15496"></script>
   <script src="model.js?v=363ba83e"></script>
