@@ -21,7 +21,7 @@
   <link rel="icon" type="image/svg+xml" href="img/brand/logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=35877d0a">
+  <link rel="stylesheet" href="style.css?v=c589675c">
 </head>
 <body>
   <div class="app" id="app">
@@ -225,6 +225,19 @@
     </section>
   </div>
 
+  <!-- 12-09：完整規格表點項目 → 從下方滑出的白話說明卡片 -->
+  <div class="ex-sheet" id="ex-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="ex-title">
+    <div class="ex-box" id="ex-box">
+      <div class="ex-grip" aria-hidden="true"></div>
+      <button class="modal-close" id="ex-close" aria-label="關閉">×</button>
+      <p class="ex-eyebrow">白話說明</p>
+      <h3 id="ex-title"></h3>
+      <p class="ex-desc" id="ex-desc"></p>
+      <div class="ex-act" id="ex-act"></div>
+      <p class="ex-ver" id="ex-ver"></p>
+      <button class="next-link" id="ex-day" type="button">在用車的一天看完整說明 →</button>
+    </div>
+  </div>
   <div class="modal" id="qr-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qr-title">
     <div class="modal-box">
       <button class="modal-close" id="qr-close" aria-label="關閉">×</button>
@@ -243,7 +256,7 @@
   <script src="engine.js?v=41ea3beb"></script>
   <script src="app.js?v=52c546fb"></script>
   <script src="compare.js?v=e41614b9"></script>
-  <script src="equip.js?v=b9e15496"></script>
-  <script src="model.js?v=dd93d27d"></script>
+  <script src="equip.js?v=836f2fae"></script>
+  <script src="model.js?v=45f52249"></script>
 </body>
 </html>
