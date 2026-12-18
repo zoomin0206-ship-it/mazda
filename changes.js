@@ -30,11 +30,17 @@
       ${t.文字 ? `<p>${esc(t.文字)}</p>` : ""}
       ${t.多了 && t.多了.length ? `${t.少了 ? `<p class="chg-k plus">多了</p>` : ""}${list("plus", t.多了)}` : ""}
       ${t.少了 && t.少了.length ? `<p class="chg-k minus">少了</p>${list("minus", t.少了)}` : ""}</section>`).join("");
+    // 換代用（12-18 CX-5）：比較＝[{標題, 文字?, 列:[[項目, 上一代, 新一代] 或 [項目, 說明] 或 "文字"]}]
+    const row = (r) => typeof r === "string" ? `<li>${esc(r)}</li>` : r.length >= 3
+      ? `<li><b>${esc(r[0])}</b>：${esc(r[1])}<span class="arr" aria-label="變成"> → </span>${esc(r[2])}</li>`
+      : `<li><b>${esc(r[0])}</b>：${esc(r[1])}</li>`;
+    const cmp = (c.比較 || []).map((b) => `<h3>${esc(b.標題)}</h3>${b.文字 ? `<p class="chg-lead">${esc(b.文字)}</p>` : ""}<ul class="chg-list chg-cmp">${b.列.map(row).join("")}</ul>`).join("");
     return `<ul class="chg-meta">
         <li><b>目前版本</b>：${esc(c.年式)}（${esc(c.公布)}公布）</li>
-        <li><b>上一版</b>：${esc(c.上一版.年式)}（${esc(c.上一版.公布)}公布）</li></ul>
+        <li><b>${esc(c.上一版.標籤 || "上一版")}</b>：${esc(c.上一版.年式)}（${esc(c.上一版.公布)}公布）</li></ul>
+      ${c.換代說明 ? `<p class="chg-gen"><span class="chg-tag">換代</span>${esc(c.換代說明)}</p>` : ""}
       ${c.士倫怎麼說 ? `<div class="voice"><div class="voice-head"><img src="img/brand/headshot.jpg" alt="" width="40" height="40"><div><b>士倫怎麼說</b><span>${esc(window.SITE.顧問職稱)} ${esc(window.SITE.顧問名稱)}</span></div></div><p class="chg-voice">${esc(c.士倫怎麼說)}</p></div>` : ""}
-      ${price}${all}${trims}`;
+      ${price}${cmp}${all}${trims}`;
   }
 
   // el：要畫在哪裡；onSpec：點「完整規格表」時要做的事。回傳有沒有資料。
