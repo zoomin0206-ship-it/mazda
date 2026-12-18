@@ -25,7 +25,7 @@
         <span class="new">${esc(n)}${np ? `<small>${esc(np)}</small>` : ""}</span><span class="diff">${esc(d || "")}</span></div>`).join("")}</div>
       ${c.價格附註 ? `<p class="chg-note">${esc(c.價格附註)}</p>` : ""}` : "";
     const all = c.全車系 ? `<h3>${esc(c.全車系.標題)}</h3><ul class="chg-list plus">${c.全車系.項目.map((x) =>
-      `<li><b>${esc(x.名稱)}</b>：${esc(x.說明)}<span class="chg-tag">${esc(x.作用)}</span></li>`).join("")}</ul>` : "";
+      `<li><b>${esc(x.名稱)}</b>：${esc(x.說明)}${x.作用 ? `<span class="chg-tag">${esc(x.作用)}</span>` : ""}</li>`).join("")}</ul>` : "";
     const trims = (c.版本 || []).map((t) => `<section class="chg-trim"><h3>${esc(t.標題)}</h3>
       ${t.文字 ? `<p>${esc(t.文字)}</p>` : ""}
       ${t.多了 && t.多了.length ? `${t.少了 ? `<p class="chg-k plus">多了</p>` : ""}${list("plus", t.多了)}` : ""}
